@@ -13,9 +13,9 @@
   ],
   "freeLimits": {
     "period": "month",
-    "caption": 10,
-    "post": 5,
-    "shorts": 3
+    "caption": 5,
+    "post": 3,
+    "shorts": 1
   },
   "channelCatalog": [
     "Instagram",
@@ -133,7 +133,7 @@
       "includedCredit": 0,
       "automationDepth": 0,
       "summary": "직접 만들어 보고 판단",
-      "benefits": ["문구 월 10회·게시글 5회·쇼츠 3회 체험", "개인별 추천 채널 목록 표시", "채널 연결·게시·자동화는 비활성", "유료 플랜 강제 없음"],
+      "benefits": ["문구 월 5회·게시글 3회·쇼츠 1회 체험", "개인별 추천 채널 목록 표시", "채널 연결·게시·자동화는 비활성", "유료 플랜 강제 없음"],
       "entitlements": {
         "connectedChannels": 0,
         "directPublish": false,
