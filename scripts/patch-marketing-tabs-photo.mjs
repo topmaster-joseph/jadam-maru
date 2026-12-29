@@ -112,10 +112,15 @@ const SETS={guest:[['intro','소개'],['preview','만들 수 있는 글'],['plan
 let mode='',tab='';
 const member=()=>body.classList.contains('member-session-mode')||/✓|이용중/.test(auth?.textContent||'');
 function show(next){if(!SETS[mode].some(x=>x[0]===next))return;tab=next;body.dataset.mkTab=next;for(const b of nav.children)b.setAttribute('aria-selected',String(b.dataset.tab===next))}
+// 상인회 「내 가게AI」에서 누른 단추에 맞는 탭을 한 번만 연다(같은 ekodi.kr 저장소, 10분 안).
+function asked(next){try{const key='ekodi-marketing-open-tab',v=JSON.parse(localStorage.getItem(key)||'null');if(!v||next!=='member')return '';localStorage.removeItem(key);return Date.now()-v.at<6e5&&SETS.member.some(x=>x[0]===v.tab)?v.tab:''}catch{return ''}}
+const shopName=()=>{const text=(auth?.textContent||'').replace(/✓/g,'').trim();return text.includes(' · ')?text.split(' · ')[0].trim():''};
+function prefill(){const name=shopName(),subject=q('#trialSubject'),type=q('#trialType');if(!name||!subject)return;if(!subject.value)subject.value=name;try{if(type&&!localStorage.getItem('ekodi-marketing-audience-type')){type.value='store';type.dispatchEvent(new Event('change'))}}catch{}}
 function render(){
  const next=member()?'member':'guest';
  if(next!==mode){mode=next;nav.style.setProperty('--mk-count',SETS[mode].length);nav.setAttribute('role','tablist');nav.replaceChildren(...SETS[mode].map(([key,label])=>{const b=document.createElement('button');b.type='button';b.dataset.tab=key;b.textContent=label;b.setAttribute('role','tab');b.onclick=()=>{show(key);const y=nav.getBoundingClientRect().top;if(y<=56)window.scrollTo({top:Math.max(0,window.scrollY+y-56)})};return b}));
-  show(location.hash==='#pricing'?'plan':location.hash==='#customDomainPanel'?'domain':SETS[mode].some(x=>x[0]===tab)?tab:SETS[mode][0][0])}
+  if(next==='member')prefill();
+  show(asked(next)||(location.hash==='#pricing'?'plan':location.hash==='#customDomainPanel'?'domain':SETS[mode].some(x=>x[0]===tab)?tab:SETS[mode][0][0]))}
  const start=q('#mkStart');start.hidden=mode==='member';start.style.display=start.hidden?'none':'';
  if(mode==='member'){const text=(auth?.textContent||'').replace(/✓/g,'').trim(),name=text.includes(' · ')?text.split(' · ')[0].trim():'';q('#mkTitle').textContent=name||'내 홍보 작업공간';q('#mkLead').textContent='오늘 알릴 소식 하나, 여기서 바로 만드세요.'}
 }
