@@ -3,8 +3,9 @@ import path from 'node:path';
 
 const root=process.cwd();
 const output=path.join(root,'dist','marketing-ai');
-const shellOrigin='https://shell.ekodi.kr';
-const shellScript=`${shellOrigin}/shell.js`;
+// 헌법 §2: 공통 셸은 ekodi.kr/shell/ 아래에서 받는다. CSP에는 출처(origin)만 넣는다.
+const shellOrigin='https://ekodi.kr';
+const shellScript=`${shellOrigin}/shell/shell.js`;
 
 function extendDirective(csp,name,value){
   const parts=String(csp||'').split(';').map(part=>part.trim()).filter(Boolean);
